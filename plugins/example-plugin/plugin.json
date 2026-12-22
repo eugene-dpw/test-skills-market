@@ -1,0 +1,12 @@
+{
+  "id": "example-plugin",
+  "name": "Example Plugin",
+  "version": "0.1.0",
+  "description": "A minimal example plugin with one reusable agent skill.",
+  "skills": [
+    {
+      "id": "hello-world",
+      "path": "skills/hello-world/SKILL.md"
+    }
+  ]
+}
