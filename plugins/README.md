@@ -1,5 +1,5 @@
 # Plugins
 
-Each subdirectory represents a plugin package. A plugin manifest (`plugin.json`) describes the package and points to one or more skills stored under `skills/`.
+Each subdirectory represents a plugin package. Optional plugin metadata belongs in `.claude-plugin/plugin.json`; skills are discovered from the package's `skills/` directory.
 
-Keep plugin IDs stable and unique within the marketplace. The sample package is in `example-plugin/`.
+Keep plugin names stable and unique within the marketplace. The marketplace catalog is stored at `../.claude-plugin/marketplace.json`. The sample package is in `example-plugin/`.

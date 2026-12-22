@@ -5,14 +5,18 @@ A skill is a focused set of instructions that helps an agent complete a particul
 ## Recommended structure
 
 ```text
-skills/
-  your-skill/
-    SKILL.md
-    references/   # optional supporting material
-    scripts/      # optional helper scripts
+plugins/
+  your-plugin/
+    .claude-plugin/
+      plugin.json
+    skills/
+      your-skill/
+        SKILL.md
+        references/   # optional supporting material
+        scripts/      # optional helper scripts
 ```
 
-Keep optional folders only when they are useful. A small skill can consist of just `SKILL.md`.
+Keep optional folders only when they are useful. A small skill can consist of just `SKILL.md`. Skills must be inside a plugin's `skills/` directory to be included when that plugin is installed from this marketplace.
 
 ## Writing guidance
 
@@ -23,4 +27,4 @@ Keep optional folders only when they are useful. A small skill can consist of ju
 - Use original content or material you have permission to publish.
 - Never commit secrets, credentials, or private user data.
 
-See [the example skill](../skills/hello-world/SKILL.md) for a minimal starting point.
+See [the example skill](../plugins/example-plugin/skills/hello-world/SKILL.md) for a minimal starting point.
