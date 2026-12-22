@@ -1,17 +1,14 @@
-# Agent Skills Marketplace
+# Agent Plugins Collection
 
-A starter repository for publishing agent plugins to VS Code's Agent Customizations marketplace. It uses the Claude Code marketplace layout, which VS Code supports for plugin marketplaces.
+A starter repository for publishing plugins in the open Agent Plugins 1.0 format. This standard defines portable plugin packages; it does not prescribe a marketplace or registry format.
 
 ## What's here
 
-- `.claude-plugin/marketplace.json` — the marketplace catalog and its plugin entries.
-- `plugins/` — plugin packages and their metadata.
+- `plugins/` — independent Agent Plugins 1.0 packages.
 - `docs/` — authoring and publishing guidance.
 
 ## Try the example
 
-The sample plugin is listed in the marketplace catalog and includes the `hello-world` skill. Read [the authoring guide](docs/authoring-skills.md) to create another skill, then [the marketplace guide](docs/marketplace.md) to add a plugin to the catalog.
-
-To add this repository in VS Code, open the Agent Customizations editor, choose **Browse** → **Configure Marketplaces** → **Add Marketplace**, and enter this repository's Git URL. The marketplace index must remain at `.claude-plugin/marketplace.json` in the repository root.
+The sample package includes the `hello-world` skill. Read [the authoring guide](docs/authoring-skills.md) to create a skill and [the Agent Plugins package guide](docs/marketplace.md) for the standard layout.
 
 This repository does not include a website, API, package manager, or automated validation yet.

@@ -1,14 +1,13 @@
 # Contributing
 
-Thanks for helping improve this marketplace.
+Thanks for helping improve this plugin collection.
 
 ## Add or update a skill
 
-1. Create a skill directory under `skills/` with a short, lowercase, hyphenated name.
-2. Add a `SKILL.md` with a clear title, purpose, and actionable instructions.
-3. Reference the skill from a plugin manifest in `plugins/`.
-4. Add the plugin manifest path to `marketplace.json`.
-5. Update the relevant documentation and verify all referenced paths exist.
+1. Create or select an independent plugin package under `plugins/<plugin-name>/`.
+2. Ensure its root `plugin.json` follows the Agent Plugins 1.0 manifest schema.
+3. Add a skill under `<plugin>/skills/<skill-name>/SKILL.md` with a clear purpose and actionable instructions.
+4. Update relevant documentation and verify package paths and schemas.
 
 Keep skills focused, self-contained, and explicit about their inputs and outputs. Do not include secrets or credentials.
 

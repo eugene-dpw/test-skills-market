@@ -7,8 +7,7 @@ A skill is a focused set of instructions that helps an agent complete a particul
 ```text
 plugins/
   your-plugin/
-    .claude-plugin/
-      plugin.json
+    plugin.json             # Agent Plugins 1.0 package manifest
     skills/
       your-skill/
         SKILL.md

@@ -1,35 +1,36 @@
-# Marketplace format
+# Agent Plugins 1.0 package format
 
-This repository follows the Claude Code plugin marketplace layout, which VS Code supports when adding a repository as an agent plugin marketplace.
+This guide describes the portable plugin package standard. Agent Plugins 1.0 defines how one plugin and its components are packaged; it does not define a marketplace catalog, registry, or repository layout.
 
-## Required layout
+## Package structure
+
+Each plugin is an independent directory with one root-level `plugin.json` manifest. Skills are discovered from `skills/`.
 
 ```text
-.claude-plugin/
-	marketplace.json          # Marketplace catalog (required location)
-plugins/
-	example-plugin/
-		.claude-plugin/
-			plugin.json           # Plugin metadata
-		skills/
-			hello-world/
-				SKILL.md
+example-plugin/
+  plugin.json
+  skills/
+    hello-world/
+      SKILL.md
 ```
 
-The marketplace index must be at `.claude-plugin/marketplace.json` relative to the repository root. A root-level `marketplace.json` with custom fields such as `schemaVersion`, `id`, and `path` is not a recognized VS Code marketplace catalog.
+The manifest declares the canonical Agent Plugins schema identifier and a valid plugin name. Keep each plugin package self-contained.
 
-## Marketplace catalog
+## Components
 
-The catalog requires `name`, `owner.name`, and `plugins`. Each plugin entry requires a `name` and `source`. For an in-repository plugin, `source` is a relative path from the repository root and must start with `./` (for example, `./plugins/example-plugin`). Optional entry metadata includes `version` and `description`.
+Agent Plugins 1.0 defines portable skills and MCP server configuration. Skills use the Agent Skills format and live under `skills/<skill-name>/SKILL.md`. MCP configuration, when needed, lives in the root `mcp.json`. Client-specific functionality belongs under a reverse-domain extension namespace as defined by the standard.
 
-## Plugin package
+## Multiple packages
 
-Each plugin is a self-contained directory. Its optional metadata manifest belongs at `.claude-plugin/plugin.json` inside that plugin directory. Put skills under the plugin's `skills/<skill-name>/SKILL.md` path; the skill is discovered from the standard folder layout and does not need a custom `skills` array in the manifest.
+Treat every plugin as a separate package directory with its own root `plugin.json`. The standard does not define nested plugin discovery. A directory containing another `plugin.json` inside a package is just package content unless a client-specific system separately registers it.
 
-## Adding a plugin
+## Marketplace and registry formats
 
-1. Create `plugins/<plugin-id>/.claude-plugin/plugin.json` with a kebab-case `name` matching the marketplace entry.
-2. Put skill directories under `plugins/<plugin-id>/skills/`.
-3. Add a `name`, `source`, and useful description to `.claude-plugin/marketplace.json`.
-4. Ensure the entry's `source` points to the plugin directory and uses forward slashes.
-5. Validate the marketplace in VS Code and, if available, with `claude plugin validate .`.
+Agent Plugins 1.0 does not standardize how repositories list, search, or resolve packages. Those catalogs are defined separately by the registry or service that provides discovery.
+
+## Adding a package here
+
+1. Create a package directory under `plugins/`.
+2. Add a root `plugin.json` that follows the Agent Plugins 1.0 manifest schema.
+3. Add skills under `skills/` and optional MCP configuration at `mcp.json`.
+4. Validate against the Agent Plugins 1.0 schema and test with each client you intend to support.
